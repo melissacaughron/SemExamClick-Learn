@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Units 1-4 Click &amp; Learn</title>
+<meta name="claude:search" content="A single 7th grade science click-and-learn site with one tab per unit: elements and compounds, changes in matter and solutions, force and motion, and thermal energy. Students click cards to reveal ideas and try small interactive models. No quizzes or sign-in.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff8ec;--card:#fff;--ink:#222;--mut:#666;--pri:#e8590c;--pri2:#1971c2;--line:#f0d9b5;--onpri:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a17;--card:#2a2723;--ink:#f3efe8;--mut:#b5ada0;--pri:#ff8a4c;--pri2:#74b3ff;--line:#47403a;--onpri:#1c1a17}}
+:root[data-theme="dark"]{--bg:#1c1a17;--card:#2a2723;--ink:#f3efe8;--mut:#b5ada0;--pri:#ff8a4c;--pri2:#74b3ff;--line:#47403a;--onpri:#1c1a17}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:16px}
+h1{margin:.2em 0;font-size:1.7rem}h2{margin:.2em 0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+nav button{flex:1;min-width:140px;padding:10px 8px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.teks{color:var(--mut);font-size:.95rem;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.card{text-align:left;border:2px dashed var(--pri2);border-radius:12px;background:var(--card);color:var(--ink);padding:12px;cursor:pointer;font:inherit}
+.card .ic{font-size:1.8rem}.card b{display:block}.card .hint{color:var(--pri2);font-size:.85rem}
+.card .body{display:none;margin-top:6px}
+.card.open{border-style:solid;background:color-mix(in srgb,var(--pri2) 10%,var(--card))}
+.card.open .body{display:block}.card.open .hint{display:none}
+.try{border-color:var(--pri2)}.try>b{color:var(--pri2)}
+.btn,.sm{border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:7px 12px;cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.big{font-size:2rem;font-weight:700;margin:4px 0}
+.note{background:color-mix(in srgb,var(--pri2) 12%,var(--card));border-radius:10px;padding:10px 12px}
+.sim{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.blk{width:130px;padding:16px 8px;border-radius:12px;color:#fff;font-weight:700}.blk span{display:block;font-size:1.6rem}
+.beaker{width:130px;height:130px;border:3px solid var(--mut);border-top:0;border-radius:0 0 18px 18px;position:relative;overflow:hidden}
+.liq{position:absolute;bottom:0;left:0;right:0;background:#1971c2;transition:all .4s}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:360px;margin:6px auto}.bar i{display:block;height:100%;background:var(--pri)}
+canvas{width:100%;max-width:420px;height:200px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+svg text{fill:var(--ink);font-size:9px}
+label{margin:0 8px;white-space:nowrap}input[type=range]{width:min(260px,70%)}
+button:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}
+</style></head>
+<body><main>
+<h1>🔬 7th Grade Science: Click &amp; Learn</h1>
+<p class="teks">Pick a unit tab, then click each card to learn. Try the activities to see the ideas in action.</p>
+<nav id="nav" role="tablist"></nav>
+<div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const NAME={H:"Hydrogen",C:"Carbon",N:"Nitrogen",O:"Oxygen",Na:"Sodium",Mg:"Magnesium",Al:"Aluminum",S:"Sulfur",Cl:"Chlorine",Ca:"Calcium",Fe:"Iron"};
+const U=[
+{n:"Unit 1: Elements & Compounds",s:[
+{t:"Elements vs. Compounds",k:"7.6A: Compare and contrast elements and compounds in terms of atoms and molecules, chemical symbols, and chemical formulas.",c:[
+["⚛️","Element","An element has only ONE kind of atom. Examples: iron (Fe), helium (He), oxygen (O). Each element has its own place on the periodic table."],
+["🧬","Compound","A compound has atoms of TWO or more different elements chemically joined. Examples: water (H₂O), carbon dioxide (CO₂), methane (CH₄)."],
+["🔗","Molecule","A molecule is two or more atoms joined together. O₂ is a molecule of an element (both atoms are oxygen). H₂O is a molecule of a compound. A single helium atom is not a molecule."],
+["🔤","Chemical Symbols","Each element has a symbol of one or two letters. The first letter is always capital and the second is lowercase. Co is one element (cobalt). CO is two elements (carbon and oxygen), so it is a compound."],
+["📝","Chemical Formulas","A formula shows which atoms are in a substance and how many of each. H₂O means 2 hydrogen atoms and 1 oxygen atom. An element’s formula can be just its symbol, like Fe."]]},
+{t:"Counting Atoms in a Formula",k:"7.6B: Use the periodic table to identify the atoms and the number of each kind within a chemical formula.",sim:"atoms",c:[
+["🔡","Subscripts","A small number after a symbol tells how many of THAT atom. In CO₂ there is 1 C and 2 O. No subscript means 1."],
+["( )","Parentheses","A subscript after parentheses multiplies EVERYTHING inside. In Ca(OH)₂ the 2 doubles both O and H, so there are 1 Ca, 2 O, and 2 H."],
+["🔢","Coefficients","A big number in front multiplies the whole formula. In 2NH₃, NH₃ has 1 N and 3 H, so 2NH₃ has 2 N and 6 H."],
+["📋","Periodic Table","Use the periodic table to find the element each symbol stands for, like Ca for calcium or Fe for iron. Each element has its own atomic number."]]}]},
+{n:"Unit 2: Changes in Matter",s:[
+{t:"Physical and Chemical Changes",k:"7.6C: Distinguish between physical and chemical changes in matter.",c:[
+["✂️","Physical Change","The substance changes shape, size, state, or form, but it is still the SAME substance. Examples: cutting, crushing, melting, freezing, dissolving sugar."],
+["🔥","Chemical Change","A new substance with NEW properties is made. Atoms are rearranged into new combinations. Examples: burning, rusting, baking, rotting, cooking an egg."],
+["🔎","Clues of a Chemical Change","Gas bubbles, a color change, a new smell, light or heat given off, or a solid (precipitate) forming. Clues help, but the key question is always: was a new substance made?"],
+["🧊","Changes of State","Melting, freezing, boiling, and condensing are PHYSICAL changes. Water is still H₂O as ice, liquid, or steam."],
+["↩️","Can It Be Undone?","Physical changes are often easy to reverse (refreeze the water). Chemical changes are usually hard to reverse (you cannot un-burn a log)."]]},
+{t:"Aqueous Solutions",k:"7.6D: Describe aqueous solutions in terms of solute and solvent, concentration, and dilution.",sim:"mix",c:[
+["🥄","Solute","The solute is the substance that gets dissolved. Examples: sugar in sweet tea, drink powder in a pitcher."],
+["💧","Solvent","The solvent is the substance that does the dissolving. In an AQUEOUS solution the solvent is water."],
+["🍹","Aqueous Solution","A solution is a mixture where the solute is evenly spread through the solvent. Aqueous means the solvent is water. Example: salt water."],
+["📊","Concentration","How much solute is dissolved in a certain amount of solvent or solution. More solute in the same amount of water = more concentrated."],
+["🚰","Dilution","Dilution means adding more solvent. The amount of solute stays the same, but the concentration goes DOWN."]]},
+{t:"Rate of Dissolution",k:"7.6E: Investigate and model how temperature, surface area, and agitation affect the rate of dissolution of solid solutes in aqueous solutions.",sim:"rate",c:[
+["⏱️","Rate of Dissolution","How FAST a solid solute dissolves. A faster rate means a shorter time to dissolve."],
+["🌡️","Temperature","Warmer water has faster-moving particles that hit the solute more often and with more energy. Higher temperature = faster dissolving."],
+["🧂","Surface Area","Smaller pieces (like powder) expose more surface to the water. More surface area = faster dissolving. Granulated sugar dissolves faster than a sugar cube."],
+["🥄","Agitation","Stirring or shaking carries dissolved particles away and brings fresh water to the solid. More agitation = faster dissolving."],
+["🧪","Fair Test","To test one factor, change ONLY that factor and keep the others the same."]]}]},
+{n:"Unit 3: Force & Motion",s:[
+{t:"Speed and Graphs",k:"7.7A and 7.7C: Calculate average speed from distance and time, and use a distance-time graph to describe and calculate speed.",sim:"speed",c:[
+["🏃","Speed","Speed tells how fast an object moves, or how much distance it covers in a certain amount of time. Units: m/s, km/h, mi/h."],
+["➗","Average Speed Formula","Average speed = distance ÷ time. Example: 100 m in 20 s gives 100 ÷ 20 = 5 m/s. Always include units."],
+["📈","Distance-Time Graph","Time goes on the x-axis and distance on the y-axis. The steeper the line, the faster the object. A flat line means it is not moving. A straight slanted line means constant speed."],
+["🧮","Speed From a Graph","Pick a point on the line, then divide its distance by its time. That is the speed."]]},
+{t:"Speed vs. Velocity",k:"7.7B: Distinguish between speed and velocity in linear motion in terms of distance, displacement, and direction.",c:[
+["👣","Distance","Distance is the total length of the path traveled. It has no direction. Walking 5 m east and 5 m back is 10 m of distance."],
+["📍","Displacement","Displacement is how far the object is from where it started, in a straight line, WITH direction. Walking 5 m east and 5 m back is 0 m displacement."],
+["⚡","Speed","Speed uses distance and time. It tells how fast, with no direction. Example: 20 m/s."],
+["🧭","Velocity","Velocity is speed WITH direction. Example: 20 m/s north. Two cars at 20 m/s going opposite ways have the same speed but different velocities."]]},
+{t:"Balanced and Unbalanced Forces",k:"7.7D: Analyze the effect of balanced and unbalanced forces on the state of motion of an object using Newton’s First Law of Motion.",sim:"force",c:[
+["💪","Force","A force is a push or a pull. It is measured in newtons (N) and has a size and a direction."],
+["⚖️","Balanced Forces","Equal forces in opposite directions. The net force is 0 N, so the motion does not change."],
+["➡️","Unbalanced Forces","Forces that do not cancel. The net force is greater than 0 N, so the object speeds up, slows down, or changes direction."],
+["1️⃣","Newton’s First Law","An object at rest stays at rest, and an object in motion keeps moving at the same speed in the same direction, unless an unbalanced force acts on it."],
+["🛹","Inertia","Inertia is an object’s tendency to resist changes in motion. It is why you lurch forward when a car brakes suddenly."]]}]},
+{n:"Unit 4: Thermal Energy",s:[
+{t:"Ways Thermal Energy Moves",k:"7.8A: Investigate methods of thermal energy transfer into and out of systems, including conduction, convection, and radiation.",c:[
+["🥄","Conduction","Heat moves by direct contact. Faster particles bump into slower neighbors and pass on energy. It works best in solids, especially metals. Example: a metal spoon gets hot in a pot of soup."],
+["🌊","Convection","Heat moves by the flow of fluids (liquids and gases). Warmer fluid is less dense and rises, cooler fluid sinks, and this makes a current. Example: boiling water, or a heater warming a room."],
+["☀️","Radiation","Heat moves as electromagnetic waves. It needs NO matter, so it can travel through empty space. Example: warmth from the Sun or a campfire."],
+["🧊","Into and Out of a System","Thermal energy can flow into a system (a cold drink warms up) or out of it (hot cocoa cools down). Holding an ice cube: energy flows OUT of your hand and INTO the ice."]]},
+{t:"Warmer to Cooler",k:"7.8B: Investigate how thermal energy moves in a predictable pattern from warmer to cooler until all substances within the system reach thermal equilibrium.",sim:"eq",c:[
+["➡️","Predictable Pattern","Thermal energy ALWAYS flows from the warmer object to the cooler object. It does not flow the other way on its own."],
+["⚖️","Thermal Equilibrium","When all substances in the system reach the SAME temperature, thermal equilibrium is reached. There is no more net flow of energy."],
+["🥤","Example: Ice in Lemonade","Energy moves from the warm lemonade to the ice. The lemonade cools and the ice warms and melts until everything is the same temperature."]]},
+{t:"Temperature and Kinetic Energy",k:"7.8C: Explain the relationship between temperature and the kinetic energy of the particles within a substance.",sim:"ke",c:[
+["🏃","Kinetic Energy","The energy of motion. All particles in matter are constantly moving, so they all have kinetic energy."],
+["🌡️","Temperature","Temperature measures the AVERAGE kinetic energy of the particles. Higher temperature = particles moving faster on average."],
+["🔥","Hotter vs. Colder","In a hot substance the particles move fast. In a cold substance they move slowly. Same particles, different speeds."],
+["⚠️","Careful!","Temperature is not the same as total thermal energy. Temperature is about the average speed of particles, not how many there are."]]}]}];
+
+let cur=0,raf;
+U.forEach((u,i)=>{const b=document.createElement("button");b.textContent=u.n;b.setAttribute("role","tab");b.onclick=()=>show(i);$("nav").appendChild(b)});
+function show(i){cur=i;[...$("nav").children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+$("view").innerHTML=U[i].s.map((s,j)=>`<div class="box"><h2>${s.t}</h2><div class="teks">${s.k}</div><div class="grid">${s.c.map(c=>`<button class="card" onclick="this.classList.toggle('open')"><span class="ic">${c[0]}</span><b>${c[1]}</b><span class="hint">Click to learn</span><div class="body">${c[2]}</div></button>`).join("")}</div></div>${s.sim?`<div class="box try"><b>Try it</b><div id="sim${j}"></div></div>`:""}`).join("");
+cancelAnimationFrame(raf);U[i].s.forEach((s,j)=>{if(s.sim)SIMS[s.sim]($("sim"+j))});scrollTo(0,0)}
+
+const sub=f=>f.replace(/(\d+)/g,(m,d,i)=>i===0?d:"<sub>"+d+"</sub>");
+function parse(f){let m=f.match(/^(\d+)(.*)$/),k=1;if(m){k=+m[1];f=m[2]}const st=[{}];let i=0;
+while(i<f.length){const c=f[i];if(c==="("){st.push({});i++}else if(c===")"){i++;let d="";while(/\d/.test(f[i]||""))d+=f[i++];const g=st.pop(),t=st[st.length-1];for(const e in g)t[e]=(t[e]||0)+g[e]*(+d||1)}else{let e=c;i++;if(/[a-z]/.test(f[i]||""))e+=f[i++];let d="";while(/\d/.test(f[i]||""))d+=f[i++];const t=st[st.length-1];t[e]=(t[e]||0)+(+d||1)}}
+const r={};for(const e in st[0])r[e]=st[0][e]*k;return r}
+const SIMS={
+atoms(el){const F=["H2O","CO2","C6H12O6","Ca(OH)2","Al2(SO4)3","2NH3","3Mg(OH)2"];
+el.innerHTML=`<p>Pick a formula to see how many atoms of each kind it has.</p><div class="row" id="fp"></div><div class="big" id="fb"></div><div class="note" id="fn"></div>`;
+const pick=(f,b)=>{[...$("fp").children].forEach(x=>x.setAttribute("aria-pressed",x===b));const a=parse(f);$("fb").innerHTML=sub(f);
+$("fn").innerHTML=Object.entries(a).map(([e,n])=>`<b>${n}</b> ${NAME[e]} (${e})`).join("<br>")+`<br><b>Total atoms: ${Object.values(a).reduce((x,y)=>x+y,0)}</b>`};
+F.forEach(f=>{const b=document.createElement("button");b.className="btn";b.innerHTML=sub(f);b.onclick=()=>pick(f,b);$("fp").appendChild(b)});pick(F[0],$("fp").children[0])},
+mix(el){let sc=1,wt=2;el.innerHTML=`<div class="sim"><div class="beaker"><div class="liq" id="lq"></div></div><div style="text-align:left"><div>🥄 Solute scoops: <b id="a1"></b></div><div>💧 Solvent (water): <b id="a2"></b> cups</div><div>📊 Concentration: <b id="a3"></b> scoops per cup</div></div></div><p id="mm" style="text-align:center">Solute = drink powder. Solvent = water. Add solute to make it MORE concentrated, then add water to DILUTE it.</p><p style="text-align:center"><button class="btn" id="b1">Add a scoop of solute</button> <button class="btn" id="b2">Add a cup of water</button> <button class="sm" id="b3">Reset</button></p>`;
+const sh=()=>{$("a1").textContent=sc;$("a2").textContent=wt;$("a3").textContent=(sc/wt).toFixed(2);const l=$("lq");l.style.height=Math.min(95,wt*18)+"%";l.style.opacity=Math.min(1,.12+sc/wt*.5)};sh();
+$("b1").onclick=()=>{if(sc<8)sc++;$("mm").textContent="More solute in the same water = MORE concentrated.";sh()};
+$("b2").onclick=()=>{if(wt<5)wt++;$("mm").textContent="More solvent = DILUTED. Same solute, lower concentration.";sh()};
+$("b3").onclick=()=>{sc=1;wt=2;sh()}},
+rate(el){el.innerHTML=`<p>Switch the factors on or off to see how they change the dissolving time.</p><div class="sim"><label><input type="checkbox" id="f1"> 🔥 Hot water</label><label><input type="checkbox" id="f2"> 🧂 Powder (small pieces)</label><label><input type="checkbox" id="f3"> 🥄 Stir</label></div><div class="bar"><i id="pb"></i></div><p id="rs" style="text-align:center"></p>`;
+const u=()=>{const t=Math.round(120/(($("f1").checked?3:1)*($("f2").checked?3:1)*($("f3").checked?2:1)));$("pb").style.width=t/1.2+"%";$("rs").textContent=`Dissolve time: ${t} seconds`+(t<=10?" ⚡ very fast":t>=100?" 🐢 very slow":"")};
+["f1","f2","f3"].forEach(i=>$(i).onchange=u);u()},
+speed(el){el.innerHTML=`<p>Change the distance and the time. Watch the speed and the slope of the graph.</p><div class="sim"><svg viewBox="0 0 210 120" width="300" role="img" aria-label="Distance-time graph"><path d="M25 5V105H205" stroke="currentColor" fill="none"/><line id="ln" x1="25" y1="105" stroke="#e8590c" stroke-width="3"/><circle id="dt" r="4" fill="#e8590c"/><text x="105" y="118">Time (s)</text><text x="2" y="10">Dist (m)</text></svg><div style="text-align:left"><label>Distance: <b id="vd"></b> m<br><input type="range" id="sd" min="0" max="100" value="60"></label><br><label>Time: <b id="vt"></b> s<br><input type="range" id="st" min="1" max="20" value="12"></label><div class="big" id="sp"></div></div></div>`;
+const u=()=>{const d=+$("sd").value,t=+$("st").value,x=25+t/20*180,y=105-d/100*100;$("vd").textContent=d;$("vt").textContent=t;$("ln").setAttribute("x2",x);$("ln").setAttribute("y2",y);$("dt").setAttribute("cx",x);$("dt").setAttribute("cy",y);$("sp").textContent=`${d} ÷ ${t} = ${+(d/t).toFixed(2)} m/s`};
+$("sd").oninput=$("st").oninput=u;u()},
+force(el){el.innerHTML=`<p>Push on both sides of the box. Then see what the net force does.</p><div class="sim"><label>⬅️ Left push: <b id="vl"></b> N<br><input type="range" id="sl" min="0" max="10" value="5"></label><label>Right push: <b id="vr"></b> N ➡️<br><input type="range" id="sr" min="0" max="10" value="5"></label></div><div class="sim"><div id="ar" class="big"></div></div><div class="note" id="fn"></div>`;
+const u=()=>{const l=+$("sl").value,r=+$("sr").value,n=r-l;$("vl").textContent=l;$("vr").textContent=r;
+$("ar").textContent="⬅️".repeat(Math.ceil(l/3))+" 📦 "+"➡️".repeat(Math.ceil(r/3));
+$("fn").innerHTML=n===0?"<b>Balanced forces.</b> Net force = 0 N. The box’s motion does not change: at rest it stays at rest, moving it keeps going at the same speed and direction.":`<b>Unbalanced forces.</b> Net force = ${Math.abs(n)} N ${n>0?"to the right":"to the left"}. The box speeds up, slows down, or changes direction.`};
+$("sl").oninput=$("sr").oninput=u;u()},
+eq(el){let H=90,C=10;el.innerHTML=`<div class="sim"><div class="blk" style="background:#d9480f">Hot metal<span id="th"></span></div><div style="font-size:2rem" id="ar">➡️</div><div class="blk" style="background:#1971c2">Cold water<span id="tc"></span></div></div><p id="em" style="text-align:center">Click the button to let thermal energy flow.</p><p style="text-align:center"><button class="btn" id="fl">Let energy flow</button> <button class="sm" id="rs">Reset</button></p>`;
+const sh=()=>{$("th").textContent=Math.round(H)+"°C";$("tc").textContent=Math.round(C)+"°C"};sh();
+$("fl").onclick=()=>{const d=H-C;if(d<1)return;H-=d*.25;C+=d*.25;if(H-C<2){H=C=(H+C)/2;$("ar").textContent="⚖️";$("em").textContent="⚖️ Thermal equilibrium! Both are the same temperature, so there is no more net flow."}else $("em").textContent="Energy is flowing from warmer to cooler…";sh()};
+$("rs").onclick=()=>SIMS.eq(el)},
+ke(el){el.innerHTML=`<div class="sim"><canvas id="cv" width="420" height="200"></canvas></div><p style="text-align:center">Temperature: <b id="tv">50</b>°C · <span id="tl"></span></p><p style="text-align:center"><input type="range" id="sl" min="0" max="100" value="50"></p>`;
+const cv=$("cv"),x=cv.getContext("2d"),P=[],sl=$("sl");for(let i=0;i<30;i++)P.push({x:Math.random()*420,y:Math.random()*200,a:Math.random()*6.28});
+sl.oninput=()=>{const v=+sl.value;$("tv").textContent=v;$("tl").textContent=v<=20?"Particles move slowly (low kinetic energy)":v>=80?"Particles move fast (high kinetic energy)":"Particles move at a medium speed"};sl.oninput();
+(function loop(){if(!cv.isConnected)return;const v=+sl.value,sp=.3+v/14;x.clearRect(0,0,420,200);x.fillStyle=`hsl(${220-v*2.1},85%,55%)`;
+P.forEach(p=>{p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;if(p.x<6||p.x>414){p.a=Math.PI-p.a;p.x=Math.max(6,Math.min(414,p.x))}if(p.y<6||p.y>194){p.a=-p.a;p.y=Math.max(6,Math.min(194,p.y))}x.beginPath();x.arc(p.x,p.y,6,0,6.28);x.fill()});raf=requestAnimationFrame(loop)})()}};
+show(0);
+</script></body></html>
